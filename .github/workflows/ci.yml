@@ -1,0 +1,54 @@
+---
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          version: 2026.11.14
+
+      # 採用版は .standards/lock.json の版に合わせ、dev-standards の版上げのたびに直さなくて済むようにする
+      - name: Check canonical sources with pinned CLI
+        run: |
+          version="$(jq -r .version .standards/lock.json)"
+          mise exec go@1.27.5 -- go run "github.com/tqer39/dev-standards/cmd/dev-standards@v${version}" check --repo .
+
+      - run: mise run bootstrap
+      - run: mise run lint
+      - run: mise run format:check
+      - run: mise run test
+      - run: mise run build
+
+  workflow-result:
+    needs: [lint]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check workflow result
+        env:
+          RESULT: ${{ needs.lint.result }}
+        run: test "$RESULT" = success

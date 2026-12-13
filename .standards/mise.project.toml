@@ -1,0 +1,28 @@
+[tools]
+node = "24.24.0"
+uv = "0.13.14"
+lefthook = "2.3.2"
+shellcheck = "0.11.0"
+
+[tasks."repo:bootstrap"]
+description = "Install the pinned Node.js lint tools"
+run = "npm ci --ignore-scripts"
+
+[tasks."repo:lint"]
+description = "Run the lefthook checks that do not modify files on all files"
+run = "lefthook run pre-commit --all-files --tag lint"
+
+[tasks."repo:format"]
+description = "Run the lefthook fixers on all files"
+run = "lefthook run pre-commit --all-files --tag fix"
+
+[tasks."repo:format:check"]
+description = "Fail if the lefthook fixers would modify any file"
+run = "lefthook run pre-commit --all-files --tag fix --fail-on-changes"
+
+# composite action has no test suite or build output (see docs/decisions/0001-language.md)
+[tasks."repo:test"]
+run = "echo 'No tests: the composite action has no test suite'"
+
+[tasks."repo:build"]
+run = "echo 'No build: the composite action is used from source'"

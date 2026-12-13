@@ -1,0 +1,70 @@
+# lefthook の設定。https://lefthook.dev/configuration/
+# ツールは mise（lefthook、uv、shellcheck）と package.json（Node 製のツール）で版を固定する。
+# tag は mise のタスクの区別に使う: lint は検査だけ、fix はファイルを書き換える。
+# mise を有効にしていないシェルからのコミットでも、mise のツールに PATH を通す
+lefthook: mise exec -- lefthook
+
+pre-commit:
+  # 書き換えるフックが終わってから、次のフックが同じファイルを読む
+  parallel: false
+  # pre-commit と同じく、フックがファイルを書き換えたら失敗にする
+  fail_on_changes: always
+  exclude:
+    - '**/package-lock.json'
+  commands:
+    check-added-large-files:
+      tags: [lint]
+      run: uvx --from pre-commit-hooks==6.0.0 check-added-large-files --maxkb=512 {staged_files}
+    detect-aws-credentials:
+      tags: [lint]
+      exclude: ['*.jpg']
+      run: uvx --from pre-commit-hooks==6.0.0 detect-aws-credentials --allow-missing-credentials {staged_files}
+    detect-private-key:
+      tags: [lint]
+      exclude: ['*.jpg']
+      run: uvx --from pre-commit-hooks==6.0.0 detect-private-key {staged_files}
+    end-of-file-fixer:
+      tags: [fix]
+      exclude: ['*.jpg']
+      run: uvx --from pre-commit-hooks==6.0.0 end-of-file-fixer {staged_files}
+    # gitignore.io の入力は行末の CR を含むパターンを持ち、書き換えると dev-standards check が失敗する
+    mixed-line-ending:
+      tags: [fix]
+      exclude: ['*.jpg', '.gitignore', '.standards/vendor/**']
+      run: uvx --from pre-commit-hooks==6.0.0 mixed-line-ending --fix=lf {staged_files}
+    trailing-whitespace:
+      tags: [fix]
+      exclude: ['*.jpg', '.gitignore', '.standards/vendor/**']
+      run: uvx --from pre-commit-hooks==6.0.0 trailing-whitespace-fixer {staged_files}
+    # dev-standards の生成物は除外する。手書きの正本は検査する
+    cspell:
+      tags: [lint]
+      exclude:
+        - '*.jpg'
+        - '.gitignore'
+        - '.standards/state.json'
+        - '.standards/lock.json'
+        - '.standards/tasks.standards.toml'
+        - '.standards/gitignore.local'
+        - '.standards/vendor/**'
+        - '.standards/release/**'
+      run: npx --no-install cspell --no-must-find-files --no-progress --no-summary {staged_files}
+    # see: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+    markdownlint:
+      tags: [lint]
+      glob: '*.md'
+      run: npx --no-install markdownlint {staged_files}
+    textlint:
+      tags: [lint]
+      glob: '*.{txt,md,mdown,markdown}'
+      run: npx --no-install textlint {staged_files}
+    # 生成物の release の手順は dev-standards 側で検査している
+    shellcheck:
+      tags: [lint]
+      glob: '*.{sh,bash}'
+      exclude: ['.standards/release/**']
+      run: shellcheck {staged_files}
+    renovate-config-validator:
+      tags: [lint]
+      glob: 'renovate.json*'
+      run: npx --yes --package=renovate@43.129.0 -- renovate-config-validator {staged_files}

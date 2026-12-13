@@ -1,0 +1,15 @@
+{
+  "name": "update-license-year-dev",
+  "private": true,
+  "description": "Development tools for lint and format (not part of the action)",
+  "devDependencies": {
+    "cspell": "9.8.0",
+    "markdownlint-cli": "0.48.0",
+    "textlint": "15.5.4",
+    "textlint-filter-rule-allowlist": "4.0.0",
+    "textlint-filter-rule-comments": "1.3.0",
+    "textlint-rule-ja-no-space-between-full-width": "2.4.2",
+    "textlint-rule-no-dropping-the-ra": "3.0.0",
+    "textlint-rule-terminology": "5.2.16"
+  }
+}
