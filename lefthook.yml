@@ -10,6 +10,7 @@ pre-commit:
   # pre-commit と同じく、フックがファイルを書き換えたら失敗にする
   fail_on_changes: always
   exclude:
+    - 'package-lock.json'
     - '**/package-lock.json'
   commands:
     check-added-large-files:

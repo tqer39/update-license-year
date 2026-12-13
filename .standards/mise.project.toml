@@ -5,8 +5,9 @@ lefthook = "2.3.2"
 shellcheck = "0.11.0"
 
 [tasks."repo:bootstrap"]
-description = "Install the pinned Node.js lint tools"
-run = "npm ci --ignore-scripts"
+description = "Install the pinned Node.js lint tools and the lefthook git hooks"
+# --force replaces hooks left by the former pre-commit setup
+run = ["npm ci --ignore-scripts", "lefthook install --force"]
 
 [tasks."repo:lint"]
 description = "Run the lefthook checks that do not modify files on all files"
