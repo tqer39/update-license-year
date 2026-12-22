@@ -4,7 +4,7 @@
   "description": "Development tools for lint and format (not part of the action)",
   "devDependencies": {
     "cspell": "9.8.0",
-    "markdownlint-cli": "0.48.0",
+    "markdownlint-cli": "0.50.1",
     "textlint": "15.5.4",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-filter-rule-comments": "1.3.0",
