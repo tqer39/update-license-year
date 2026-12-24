@@ -3,7 +3,7 @@
   "private": true,
   "description": "Development tools for lint and format (not part of the action)",
   "devDependencies": {
-    "cspell": "9.8.0",
+    "cspell": "10.7.0",
     "markdownlint-cli": "0.50.1",
     "textlint": "15.8.0",
     "textlint-filter-rule-allowlist": "4.0.0",
