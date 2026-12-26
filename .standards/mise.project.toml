@@ -1,6 +1,6 @@
 [tools]
 node = "24.24.0"
-uv = "0.13.14"
+uv = "0.13.15"
 lefthook = "2.3.2"
 shellcheck = "0.11.0"
 
