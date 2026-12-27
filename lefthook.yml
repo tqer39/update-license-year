@@ -68,4 +68,4 @@ pre-commit:
     renovate-config-validator:
       tags: [lint]
       glob: 'renovate.json*'
-      run: npx --yes --package=renovate@43.129.0 -- renovate-config-validator {staged_files}
+      run: npx --yes --package=renovate@45.32.0 -- renovate-config-validator {staged_files}
